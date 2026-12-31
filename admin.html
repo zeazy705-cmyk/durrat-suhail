@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة الإدارة والمطورين | مؤسسة درة سهيل للمقاولات</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-shell" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="logo.svg" alt="درة سهيل">
+        <div>
+          <h1>بوابة الإدارة والمطورين</h1>
+          <p>مؤسسة درة سهيل للمقاولات — نظام قاعدة البيانات الحيّة</p>
+        </div>
+      </div>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input id="login-email" name="email" type="email" required autocomplete="username" placeholder="msaden001@gmail.com">
+        </div>
+        <div class="field">
+          <label for="login-password">كلمة المرور</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <p id="login-error" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-gold w-full" id="btn-login">دخول آمن إلى النظام</button>
+      </form>
+      <div class="login-foot">
+        <a href="/">← العودة إلى الموقع العام</a>
+        <span>SQLite • scrypt Auth</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="app-shell" class="admin-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.svg" alt="درة سهيل">
+        <div>
+          <strong>درة سهيل</strong>
+          <small>Admin & Dev Console</small>
+        </div>
+      </div>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="user-badge" id="user-badge"></div>
+        <div class="side-actions">
+          <button type="button" class="btn btn-outline btn-xs" id="btn-change-pw">تغيير كلمة المرور</button>
+          <button type="button" class="btn btn-danger btn-xs" id="btn-logout">خروج</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="button" class="menu-btn" id="btn-side-toggle" aria-label="القائمة">☰</button>
+          <div>
+            <h2 id="page-title">نظرة عامة</h2>
+            <small id="page-sub" class="muted">متابعة حية للطلبات والمحتوى والنظام</small>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="/" target="_blank" class="btn btn-outline btn-sm">فتح الموقع العام ↗</a>
+          <a href="/sitemap.xml" target="_blank" class="btn btn-outline btn-sm">Sitemap</a>
+        </div>
+      </header>
+      <main id="admin-main" class="admin-main"></main>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <dialog id="admin-modal" class="admin-modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="icon-close" id="btn-modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>
