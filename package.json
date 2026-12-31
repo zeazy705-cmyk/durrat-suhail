@@ -1,0 +1,15 @@
+{
+  "name": "durrat-suhail-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Durrat Suhail Contracting — Public Website, REST API, SQLite Database, Admin & Developer Dashboard (Zero external dependencies)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check db.js && node --check server.js && node --check data.js && node --check blueprints.js && node --check app.js && node --check admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
