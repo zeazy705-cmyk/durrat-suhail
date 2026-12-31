@@ -1,0 +1,16 @@
+# Secrets & local environment
+.env
+.env.local
+
+# Live local SQLite database & uploads (never commit credentials or customer quotes!)
+db/*.sqlite
+db/*.sqlite-wal
+db/*.sqlite-shm
+uploads/*
+!uploads/.gitkeep
+
+# OS & editor files
+.DS_Store
+.vscode/
+node_modules/
+gallery.js
