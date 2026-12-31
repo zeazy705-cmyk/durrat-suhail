@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: durrat-suhail-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: ADMIN_EMAIL
+        value: msaden001@gmail.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
